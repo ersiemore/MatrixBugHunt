@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.idea/
+.venv/
+venv/
+
+engine36/
+LuminousCombatTest/
+LuminousLiquidator/
+TestProfile/
+UITestProfile/
+WorldProfile/
+Godot36.zip
+LuminousLiquidator.original.zip
+Contracts.md
