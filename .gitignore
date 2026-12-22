@@ -13,3 +13,7 @@ WorldProfile/
 Godot36.zip
 LuminousLiquidator.original.zip
 Contracts.md
+
+# PyInstaller
+/build/
+/dist/

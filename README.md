@@ -1,104 +1,101 @@
-# Matrix Bug Hunt
+<h1 align="center">Matrix: Bug Hunt</h1>
 
-[Одно-два предложения о сути игры. Например: аркада в стиле «Матрицы», где нужно ловить баги, пока код не рухнул.]
+<p align="center">
+  Пиксельная головоломка о коте Матриксе, сломанном сканере лапок и баге в коде на Python.
+</p>
+<p align="center">
+  <a href="https://github.com/ersiemore/MatrixBugHunt/releases/latest/download/MatrixBugHunt.exe"><strong>Скачать игру для Windows x64 ↓</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/ersiemore/MatrixBugHunt/releases/latest">О релизе</a>
+  &nbsp; · &nbsp;
+  <a href="#управление">Управление</a>
+  &nbsp; · &nbsp;
+  <a href="#запуск-из-исходников">Запуск из исходников</a>
+</p>
 
-![Игровой процесс](screenshots/gameplay.png)
+![Главное меню Matrix: Bug Hunt на фоне ночного города](screenshots/menu.png)
 
-## Скачать и играть
+## BUG-001 · Дверь студии
 
-Готовая версия для Windows лежит в разделе **[Releases](../../releases)**:
+Матрикс прикладывает лапу к сканеру, но дверь не открывается. На столе мигает ноутбук. Внутри — отчёт об ошибке, файл `door_access.py` и два теста. Сканер должен узнавать Матрикса и оставлять дверь закрытой для чужих котов.
 
-1. Откройте последний релиз.
-2. Скачайте `MatrixBugHunt.exe`.
-3. Запустите файл. Устанавливать ничего не нужно.
+| Ночная студия | Терминал с результатами тестов |
+| :---: | :---: |
+| [![Матрикс в комнате с ноутбуком и дверью](screenshots/firstlevel.png)](screenshots/firstlevel.png) | [![Редактор Python и результаты двух проверок](screenshots/terminal.png)](screenshots/terminal.png) |
 
-> Windows Defender может предупредить, что файл неизвестен. Это обычное дело для игр, собранных через PyInstaller без цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
+В демоверсии доступен **один уровень** на русском языке. Попробуй получить три звезды. Первую дают за прохождение, вторую — за решение без подсказок, третью — если оба теста прошли с первой попытки. Время на оценку не влияет.
 
-## Как играть
+## Как начать
 
-[Цель игры: что нужно сделать, чтобы выиграть или набрать очки.]
+1. Скачай [MatrixBugHunt.exe](https://github.com/ersiemore/MatrixBugHunt/releases/latest/download/MatrixBugHunt.exe). Всё необходимое для игры уже внутри.
+2. Переключись на английскую раскладку и запусти файл. В главном меню выбери **Играть → Начать уровень**.
+3. Подойди к ноутбуку, нажми **E** и исправь ошибку. Запусти тесты. Когда оба пройдут, закрой терминал, подойди к двери и приложи лапу к сканеру.
 
-### Управление
+## Управление
 
-| Клавиша | Действие |
-|---|---|
-| [← →] | [движение] |
-| [Пробел] | [действие] |
-| [Esc] | [пауза или выход] |
+| Клавиши | Действие |
+| --- | --- |
+| `W` `A` `S` `D` или стрелки | Двигаться по студии |
+| `E` | Воспользоваться ноутбуком, сканером или лежанкой |
+| `F5` или `Ctrl + Enter` | Проверить решение |
+| `F1` | Показать следующую подсказку. Всего их три |
+| `Ctrl + A` · `Ctrl + Z` · `Tab` | Выделить весь код, отменить правку, вставить четыре пробела |
+| `Esc` | Закрыть терминал или поставить игру на паузу |
 
-## Скриншоты
+Громкость и режим экрана меняются в **Настройках**. Для запуска в окне можно передать аргумент `--windowed`.
 
-| Меню | Игра |
-|---|---|
-| ![Меню](screenshots/menu.png) | ![Игра](screenshots/gameplay.png) |
+## Как это устроено
+
+- [Сценарий уровня](game/levels/level_01.py) объединяет план комнаты, исходный код задачи, тестовые данные и подсказки.
+- [Редактор](game/ui/code_editor.py) подсвечивает синтаксис и поддерживает отмену правок. [Терминал](game/ui/terminal.py) показывает, какой тест упал и чем результат отличается от ожидаемого.
+- [Интерпретатор](game/logic/code_runner.py) разбирает код с помощью `ast.parse` и выполняет ограниченное подмножество Python. Число шагов и объём вывода ограничены. Проверки выполняет сама игра.
+- [Сохранения](game/save_manager.py) хранят настройки и лучший результат по звёздам в JSON. На Windows файл лежит в `%APPDATA%\MatrixBugHunt\save.json`, на Linux — в `~/MatrixBugHunt/save.json`.
 
 ## Запуск из исходников
 
-Нужен Python 3.10 или новее.
+Проверено с **Python 3.14** и **pygame-ce 2.5.8**.
 
 ```bash
-git clone https://github.com/[ТВОЙ_НИК]/matrix-bug-hunt.git
-cd matrix-bug-hunt
-python -m venv .venv
+git clone https://github.com/ersiemore/MatrixBugHunt.git
+cd MatrixBugHunt
 ```
 
-Активируйте виртуальное окружение:
+<details>
+<summary><strong>Windows · PowerShell</strong></summary>
 
-- Linux и macOS: `source .venv/bin/activate`
-- Windows: `.venv\Scripts\activate`
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
 
-Установите зависимости и запустите игру:
+</details>
+
+<details>
+<summary><strong>Linux · Bash</strong></summary>
 
 ```bash
-pip install -r requirements.txt
-python main.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python main.py
 ```
 
-## Сборка exe
+</details>
 
-Windows-версия собирается автоматически через GitHub Actions, когда в репозиторий отправляется тег версии:
+<details>
+<summary><strong>Сборка EXE · Windows x64</strong></summary>
 
-```bash
-git tag v1.0.0
-git push origin v1.0.0
+В корне проекта создай виртуальное окружение, как в инструкции для Windows, и выполни команды в PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe -m PyInstaller --clean MatrixBugHunt.spec
 ```
 
-Готовый `MatrixBugHunt.exe` появляется в разделе Releases.
+[Конфигурация PyInstaller](MatrixBugHunt.spec) включает в сборку графику, звуки, шрифты и иконку игры. Готовый файл появится в `dist\MatrixBugHunt.exe`.
 
-Собрать игру у себя:
+</details>
 
-```bash
-pip install pyinstaller
-pyinstaller --onefile --windowed --name MatrixBugHunt --add-data "assets:assets" main.py
-```
+---
 
-На Windows в `--add-data` вместо двоеточия используется точка с запятой: `"assets;assets"`. Готовый файл появится в папке `dist`.
-
-## Структура проекта
-
-```
-matrix-bug-hunt/
-├── main.py              # точка входа
-├── game/                # код игры
-│   ├── app.py           # главный класс Game
-│   └── asset_manager.py # загрузка картинок, шрифтов и звуков
-├── assets/              # картинки, шрифты, звуки
-├── screenshots/         # скриншоты для README
-├── requirements.txt     # зависимости
-└── .github/workflows/   # автосборка exe
-```
-
-## Технологии
-
-- Python
-- [pygame-ce](https://pyga.me/): игровой движок
-
-## Планы
-
-- [ ] [Например: таблица рекордов]
-- [ ] [Например: звуки и музыка]
-- [ ] [Например: новые уровни]
-
-## Автор
-
-[Имя или ник] · [ссылка на GitHub]
+Автор игры — [@ersiemore](https://github.com/ersiemore)
